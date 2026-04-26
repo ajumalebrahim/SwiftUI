@@ -8,22 +8,38 @@
 import SwiftUI
 
 struct PostListView: View {
+
     @State var viewModel = PostListViewModel()
+
     var body: some View {
         NavigationStack {
-            List(viewModel.posts) { post in
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(post.title)
-                        .font(.title3)
-                        .fontWeight(.bold)
-                    Text(post.body)
-                        .font(.body)
-                        .fontWeight(.regular)
+            switch viewModel.viewState {
+            case .loading:
+                ProgressView()
+            case .loaded:
+                List(viewModel.posts) { post in
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(post.title)
+                            .font(.title3)
+                            .fontWeight(.bold)
+                        Text(post.body)
+                            .font(.body)
+                            .fontWeight(.regular)
+                    }
                 }
-
+                .listStyle(.plain)
+                .navigationBarTitle("Posts")
+            case .error(let string):
+                Text(string)
             }
-            .listStyle(.plain)
-            .navigationBarTitle("Posts")
+
+
+
+        }.task {
+            await viewModel.fetchPosts()
+        }
+        .refreshable {
+            await viewModel.fetchPosts()
         }
 
     }

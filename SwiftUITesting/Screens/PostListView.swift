@@ -29,7 +29,7 @@ struct PostListView: View {
                 }
                 .listStyle(.plain)
                 .navigationBarTitle("Posts")
-            case .error(let string):
+            case .error(let string,  _):
                 Text(string)
             }
 

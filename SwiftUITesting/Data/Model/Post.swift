@@ -11,3 +11,8 @@ struct Post: Identifiable, Codable {
     let title: String
     let body: String
 }
+
+
+struct PostRespone : Codable {
+    let posts: [Post]
+}

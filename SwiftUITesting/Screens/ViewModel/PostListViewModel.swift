@@ -35,10 +35,13 @@ class PostListViewModel {
                 switch error {
                 case .decodingError:
                     // TODO
+                    viewState =      .error(string: "Error decoding posts", error: error)
                 case .invalidURL:
                     // TODO
+                    viewState =      .error(string: "invalid URL", error: error)
                 case .networkError:
                     // TODO
+                    viewState =      .error(string: "Error fetching posts", error: error)
                 }
             }
 
@@ -46,6 +49,4 @@ class PostListViewModel {
             viewState = .error(string: "Error fetching posts", error: error)
         }
     }
-
-
 }
